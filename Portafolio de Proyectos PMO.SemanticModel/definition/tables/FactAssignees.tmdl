@@ -1,0 +1,100 @@
+table FactAssignees
+	lineageTag: ce313fb0-ef96-4714-a415-e522c3934a07
+
+	column 'Total Effort (Hours)'
+		dataType: double
+		lineageTag: fea24c5b-3454-4084-b95d-e410a9fb6091
+		summarizeBy: sum
+		sourceColumn: msdyn_effort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Completed (Hours)'
+		dataType: double
+		lineageTag: f16f8dd1-f1f2-4a51-99d3-97684951d2db
+		summarizeBy: sum
+		sourceColumn: msdyn_effortcompleted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Remaining (Hours)'
+		dataType: double
+		lineageTag: cbc9fcbb-0816-44fa-b37f-062ca71346f9
+		summarizeBy: sum
+		sourceColumn: msdyn_effortremaining
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Start
+		dataType: dateTime
+		formatString: d/m/yyyy
+		lineageTag: 65c16fba-ca02-4658-9624-2cefa94e79ec
+		summarizeBy: none
+		sourceColumn: msdyn_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Finish
+		dataType: dateTime
+		formatString: d/m/yyyy
+		lineageTag: 2ab8c8bc-7d41-492c-8b54-357db3d48004
+		summarizeBy: none
+		sourceColumn: msdyn_finish
+
+		variation Variación
+			isDefault
+			relationship: 0fbbba8d-301b-4318-818f-c42011da058d
+			defaultHierarchy: LocalDateTable_fd0ca1c8-914c-494a-a6d8-a5e8e870ea84.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column msdyn_projectid
+		dataType: string
+		lineageTag: 7bafbdfc-37f0-41bb-b171-36a806a97487
+		summarizeBy: none
+		sourceColumn: msdyn_projectid
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_taskid
+		dataType: string
+		lineageTag: 15f55358-e72d-43db-aa26-c46252819fa4
+		summarizeBy: none
+		sourceColumn: msdyn_taskid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'bookableresource.userid'
+		dataType: string
+		lineageTag: 7d8c588f-0813-4ab7-be6a-520644bd7159
+		summarizeBy: none
+		sourceColumn: bookableresource.userid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactAssignees = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+				    dbo_msdyn_resourceassignment = Origen{[Schema="dbo",Item="msdyn_resourceassignment"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dbo_msdyn_resourceassignment,{"msdyn_projectid", "msdyn_taskid", "bookableresource", "msdyn_effort", "msdyn_effortcompleted", "msdyn_effortremaining", "msdyn_start", "msdyn_finish"}),
+				    #"Se expandió bookableresource" = Table.ExpandRecordColumn(#"Otras columnas quitadas", "bookableresource", {"userid"}, {"bookableresource.userid"})
+				in
+				    #"Se expandió bookableresource"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

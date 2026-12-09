@@ -1,0 +1,243 @@
+expression 'Labels (NOT USED)' =
+		let
+		    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    dbo_msdyn_projectlabel = Origen{[Schema="dbo",Item="msdyn_projectlabel"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_msdyn_projectlabel,{"asyncoperation", "businessunit", "msdyn_msdyn_projectlabel_msdyn_projecttask", "msdyn_project", "msdyn_projecttasktolabel", "processsession", "systemuser(createdby)", "systemuser(createdonbehalfby)", "systemuser(modifiedby)", "systemuser(modifiedonbehalfby)", "systemuser(owninguser)", "team", "importsequencenumber", "overriddencreatedon", "timezoneruleversionnumber", "utcconversiontimezonecode", "createdonbehalfby", "modifiedonbehalfby", "createdbyname", "createdbyyominame", "modifiedbyname", "modifiedbyyominame", "modifiedonbehalfbyname", "createdonbehalfbyname", "createdonbehalfbyyominame", "modifiedonbehalfbyyominame", "ownerid", "owneridname", "owneridyominame", "owningbusinessunit", "owninguser", "owningteam", "owningbusinessunitname", "createdby", "modifiedby", "statecode", "statecodename", "statuscode", "statuscodename", "createdon", "modifiedon"}),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Columnas quitadas",{"msdyn_projectlabelid", "msdyn_projectlabeltext", "msdyn_projectid", "msdyn_projectidname", "msdyn_colorindex", "msdyn_colorindexname"})
+		in
+		    #"Columnas reordenadas"
+	lineageTag: 09ad6ac8-253a-40d0-ac82-9ac4011c97e8
+	queryGroup: 'Not used'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Task to label (NOT USED)' =
+		let
+		    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    dbo_msdyn_projecttasktolabel = Origen{[Schema="dbo",Item="msdyn_projecttasktolabel"]}[Data],
+		    #"Columnas quitadas" = Table.SelectColumns(dbo_msdyn_projecttasktolabel,{"msdyn_projecttaskid", "msdyn_projectlabelid", "msdyn_projecttasktolabelid"})
+		in
+		    #"Columnas quitadas"
+	lineageTag: 0964d20c-50ab-497c-8d22-7c5d80073f17
+	queryGroup: 'Not used'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Roadmap items (NOT USED)' =
+		let
+		    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    dbo_msdyn_roadmapitemlink = Origen{[Schema="dbo",Item="msdyn_roadmapitemlink"]}[Data]
+		in
+		    dbo_msdyn_roadmapitemlink
+	lineageTag: 55761bc9-ee1d-47e5-be8a-6e09d17d9f89
+	queryGroup: 'Not used'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Project baseline (NOT USED)' =
+		let
+		    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    dbo_msdyn_projectbaselinedata = Origen{[Schema="dbo",Item="msdyn_projectbaselinedata"]}[Data]
+		in
+		    dbo_msdyn_projectbaselinedata
+	lineageTag: 36fd373f-52a2-470c-8a5e-8df074f5a9be
+	queryGroup: 'Not used'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression Roadmap =
+		let
+		    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    dbo_msdyn_roadmap = Origen{[Schema="dbo",Item="msdyn_roadmap"]}[Data],
+		    #"Columnas quitadas" = Table.RemoveColumns(dbo_msdyn_roadmap,{"asyncoperation", "businessunit", "msdyn_roadmap(msdyn_parentroadmapid)", "msdyn_roadmap(msdyn_roadmapid)", "msdyn_roadmapitem", "msdyn_roadmapitemlink", "msdyn_roadmapusersetting", "processsession", "systemuser(createdby)", "systemuser(createdonbehalfby)", "systemuser(modifiedby)", "systemuser(modifiedonbehalfby)", "systemuser(owninguser)", "team", "importsequencenumber", "overriddencreatedon", "timezoneruleversionnumber", "utcconversiontimezonecode", "msdyn_createdbysourceappid", "owninguser", "msdyn_description", "msdyn_status", "msdyn_statusname", "createdonbehalfby", "modifiedonbehalfby", "createdbyyominame", "createdonbehalfbyname", "createdonbehalfbyyominame", "modifiedonbehalfbyname", "modifiedonbehalfbyyominame", "msdyn_version", "msdyn_versionname", "createdby", "modifiedby", "statecode", "statecodename", "statuscode", "statuscodename", "msdyn_roadmapcreatoraadid", "modifiedbyname", "modifiedbyyominame", "owneridyominame", "msdyn_orderhint", "msdyn_owneraadid", "owningbusinessunit", "owningteam", "msdyn_groupaadid", "owningbusinessunitname", "msdyn_portfolioplanstatusname", "createdon", "modifiedon", "createdbyname", "ownerid"}),
+		    #"EXPAND (Project ID)" = Table.ExpandTableColumn(#"Columnas quitadas", "msdyn_roadmaprowlink", {"msdyn_externalprojectid"}, {"msdyn_roadmaprowlink.msdyn_externalprojectid"}),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"EXPAND (Project ID)",{"msdyn_roadmapid", "msdyn_parentroadmapid", "msdyn_roadmaprowlink.msdyn_externalprojectid", "owneridname", "msdyn_name", "msdyn_type", "msdyn_typename", "msdyn_parentroadmapidname", "msdyn_portfolioplanstatus"}),
+		    #"Texto en mayúsculas" = Table.TransformColumns(#"Columnas reordenadas",{{"msdyn_roadmaprowlink.msdyn_externalprojectid", Text.Upper, type text}, {"msdyn_name", Text.Upper, type text}})
+		in
+		    #"Texto en mayúsculas"
+	lineageTag: 034fdce9-c38d-41dc-b1d6-633d64478474
+	queryGroup: Aux
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Project baseline task' =
+		let
+		    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    dbo_msdyn_projectbaselinetaskdata = Origen{[Schema="dbo",Item="msdyn_projectbaselinetaskdata"]}[Data],
+		    #"Se expandió msdyn_projectbaselinedata" = Table.ExpandRecordColumn(dbo_msdyn_projectbaselinetaskdata, "msdyn_projectbaselinedata", {"msdyn_name", "msdyn_description", "msdyn_projectduration", "msdyn_projecteffort", "msdyn_projectfinish", "msdyn_projectfinishvariance", "msdyn_projectid", "msdyn_projectpercentcomplete", "msdyn_projectstart", "msdyn_projectidname", "msdyn_projectstartvariance", "msdyn_projecteffortvariance", "msdyn_projectdurationvariance", "msdyn_projectfinishvarianceindecimal", "team"}, {"msdyn_projectbaselinedata.msdyn_name", "msdyn_projectbaselinedata.msdyn_description", "msdyn_projectbaselinedata.msdyn_projectduration", "msdyn_projectbaselinedata.msdyn_projecteffort", "msdyn_projectbaselinedata.msdyn_projectfinish", "msdyn_projectbaselinedata.msdyn_projectfinishvariance", "msdyn_projectbaselinedata.msdyn_projectid", "msdyn_projectbaselinedata.msdyn_projectpercentcomplete", "msdyn_projectbaselinedata.msdyn_projectstart", "msdyn_projectbaselinedata.msdyn_projectidname", "msdyn_projectbaselinedata.msdyn_projectstartvariance", "msdyn_projectbaselinedata.msdyn_projecteffortvariance", "msdyn_projectbaselinedata.msdyn_projectdurationvariance", "msdyn_projectbaselinedata.msdyn_projectfinishvarianceindecimal", "msdyn_projectbaselinedata.team"}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Se expandió msdyn_projectbaselinedata",{"msdyn_projectbaselinedata.msdyn_projectfinishvarianceindecimal", "msdyn_projectbaselinedata.team", "processsession", "systemuser(createdby)", "systemuser(createdonbehalfby)", "systemuser(modifiedby)", "systemuser(modifiedonbehalfby)", "systemuser(owninguser)", "team", "asyncoperation", "businessunit", "msdyn_projectbaselinedata.msdyn_projectstartvariance", "msdyn_projectbaselinedata.msdyn_projecteffortvariance", "msdyn_projectbaselinedata.msdyn_projectdurationvariance", "msdyn_projectbaselinedata.msdyn_name", "msdyn_projectbaselinedata.msdyn_description", "msdyn_projectbaselinedata.msdyn_projectduration", "msdyn_projectbaselinedata.msdyn_projecteffort", "msdyn_projectbaselinedata.msdyn_projectfinish", "msdyn_projectbaselinedata.msdyn_projectfinishvariance", "msdyn_projectbaselinedata.msdyn_projectid", "msdyn_projectbaselinedata.msdyn_projectpercentcomplete", "msdyn_projectbaselinedata.msdyn_projectstart", "createdon", "createdby", "modifiedon", "modifiedby", "createdonbehalfby", "modifiedonbehalfby", "createdbyname", "createdbyyominame", "createdonbehalfbyname", "createdonbehalfbyyominame", "modifiedbyname", "modifiedbyyominame", "modifiedonbehalfbyname", "modifiedonbehalfbyyominame", "ownerid", "owneridname", "owneridyominame", "owningbusinessunit", "owninguser", "owningteam", "owningbusinessunitname", "statecode", "statecodename", "statuscode", "statuscodename", "importsequencenumber", "overriddencreatedon", "timezoneruleversionnumber", "utcconversiontimezonecode", "msdyn_name", "msdyn_projectbaselinedataid", "msdyn_projectbaselinedataidname", "msdyn_projectbaselinedata.msdyn_projectidname", "msdyn_projectbaselinetaskdataid", "msdyn_taskpercentcomplete", "msdyn_taskeffortcompleted", "msdyn_taskeffortremaining"}),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Columnas quitadas",{"msdyn_projecttaskid", "msdyn_taskduration", "msdyn_taskeffort", "msdyn_taskfinishdate", "msdyn_taskstartdate"}),
+		    #"Texto en mayúsculas" = Table.TransformColumns(#"Columnas reordenadas",{{"msdyn_projecttaskid", Text.Upper, type text}})
+		in
+		    #"Texto en mayúsculas"
+	lineageTag: ccc3aef3-1cfe-4491-bdde-a4f07fcb19dd
+	queryGroup: Aux
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression Designaciones =
+		let
+		  Designaciones = #table(
+		    type table [
+		      ID_Resources = text,
+		      Designacion = text
+		    ],
+		    {
+		      { "324FC168-1E35-F111-88B4-000D3A5BBB09", "Operaciones y PMO" },                // aguerrero
+		      { "738B2524-D8A3-E911-A98D-000D3A18B041", "Infraestructura y Seguridad" },      // amoros
+		      { "52E0C0C0-303D-F111-88B4-000D3A5BBB09", "Operaciones y PMO" },                // asisiruca
+		      { "DF145E1D-8175-F111-AB0F-000D3A5BBB09", "Telecom, Hardware y Outsourcing" },  // cgarcia
+		      { "4B814761-7F21-F111-8341-000D3A5BBB09", "Operaciones y PMO" },                // cgonzalez
+		      { "92D9FE68-8350-F111-BEC6-000D3A5BBB09", "Servicios Gestionados" },            // cortiz
+		      { "BC1954F0-7E23-E911-A998-000D3A1C9210", "Data & Servicios Empresariales" },   // csotelo
+		      { "351954F0-7E23-E911-A998-000D3A1C9210", "Infraestructura y Seguridad" },      // dtorrealba
+		      { "195C2099-749B-EF11-8A69-6045BDEC8DEB", "Automatización & IA" },              // gcianfaglione
+		      { "361954F0-7E23-E911-A998-000D3A1C9210", "Automatización & IA" },              // gremon
+		      { "C8DCBDA6-2694-E911-A98B-000D3A18B041", "Infraestructura y Seguridad" },      // hhernandez
+		      { "BD1954F0-7E23-E911-A998-000D3A1C9210", "Data & Servicios Empresariales" },   // itrujillo
+		      { "94038DDE-3B65-E911-A9AD-000D3A1C9B20", "Automatización & IA" },              // jzerpa
+		      { "D12625DA-6F9E-E911-A98D-000D3A18B041", "Operaciones y PMO" },                // krivas
+		      { "B6EF7E31-298E-EA11-A811-000D3A579C9E", "Data & Servicios Empresariales" },   // moctavio
+		      { "282066D8-4B11-F011-998A-000D3A1B8060", "Operaciones y PMO" },                // morellana
+		      { "9655B2A2-1303-ED11-82E4-000D3A9D2A34", "Operaciones y PMO" },                // nimbriaco
+		      { "8D9F5F32-4810-EE11-8F6D-00224830E66F", "Infraestructura y Seguridad" },      // pmora
+		      { "8B6ADC65-5F09-EF11-9F89-6045BDDBAA26", "Automatización & IA" },              // rjimenez
+		      { "241954F0-7E23-E911-A998-000D3A1C9210", "Plataformas Colaborativas" },        // rthompson
+		      { "2B1954F0-7E23-E911-A998-000D3A1C9210", "Infraestructura y Seguridad" },      // Wbastardo
+		      { "701C616D-9374-F111-AB0F-000D3A5BBB09", "Telecom, Hardware y Outsourcing" },  // wmendoza
+		      { "FE4C6683-3E21-F111-8341-000D3A5BBB09", "Operaciones y PMO" },                // xbracho
+		      { "2AE3874C-E05C-EB11-A812-000D3A1FCCE6", "Automatización & IA" },              // ycarrero
+		      { "7322D326-4035-F111-88B4-000D3A5BBB09", "Operaciones y PMO" },                 // ymartinez
+		      { "79917851-916A-E911-A9AF-000D3A1DF104", "Dirección de negocios Venezuela" },   // eblanco
+		      { "221954F0-7E23-E911-A998-000D3A1C9210", "Dirección de negocios Latam" },       // eeskenazi
+		      { "29210EFB-3E70-E911-A97A-000D3A18BA6D", "Dirección de negocios Venezuela" },   // jmedina
+		      { "E7396096-D015-EE11-8F6E-00224830E66F", "Dirección de negocios Venezuela" },   // lrandisi
+		      { "0543CF88-D5A4-E911-A98D-000D3A18B041", "Dirección de negocios Latam" },       // mdurante
+		      { "2A1954F0-7E23-E911-A998-000D3A1C9210", "Dirección de negocios Venezuela" }   // pjardim
+		    })
+		in
+		  Designaciones
+	lineageTag: 90952dd8-bba7-4c26-913c-180b209be12e
+	queryGroup: Aux
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'FactProjectTeam (NOT USED)' =
+		let
+		    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    dbo_msdyn_projectteam = Origen{[Schema="dbo",Item="msdyn_projectteam"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(dbo_msdyn_projectteam,{"msdyn_effort", "msdyn_effortcompleted", "msdyn_effortremaining", "msdyn_project", "msdyn_bookableresourceidname", "bookableresource"}),
+		    #"Se expandió bookableresource1" = Table.ExpandRecordColumn(#"Otras columnas quitadas", "bookableresource", {"userid"}, {"bookableresource.userid"}),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Se expandió bookableresource1",{"msdyn_project", "msdyn_bookableresourceidname", "bookableresource.userid", "msdyn_effort", "msdyn_effortcompleted", "msdyn_effortremaining"}),
+		    #"COMBINED PROJECT" = Table.NestedJoin(#"Columnas reordenadas", {"msdyn_project"}, DimProject, {"msdyn_projectid"}, "DimProject", JoinKind.LeftOuter),
+		    #"Se expandió DimProject" = Table.ExpandTableColumn(#"COMBINED PROJECT", "DimProject", {"ID_project"}, {"ID_project"}),
+		    #"FILTER PROJECT NULL" = Table.SelectRows(#"Se expandió DimProject", each ([ID_project] <> null))
+		in
+		    #"FILTER PROJECT NULL"
+	lineageTag: c92f3fa0-9d0a-4165-8ad7-9dbfa16687d8
+	queryGroup: 'Not used'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression TasksWBS =
+		let
+		    // ── 1. ORIGEN ─────────────────────────────────────────────
+		    Source = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+		    Tasks  = Source{[Schema = "dbo", Item = "msdyn_projecttask"]}[Data],
+		
+		    // ── 2. COLUMNAS NECESARIAS ────────────────────────────────
+		    Cols = Table.SelectColumns(Tasks, {
+		        "msdyn_projecttaskid", "msdyn_project", "msdyn_parenttask",
+		        "msdyn_displaysequence", "msdyn_subject"}),
+		
+		    // ── 3. NORMALIZAR GUID (texto, mayúsculas) ────────────────
+		    Upper = (v) => if v = null then null else Text.Upper(Text.From(v)),
+		    Norm = Table.TransformColumns(Cols, {
+		        {"msdyn_projecttaskid", Upper, type text},
+		        {"msdyn_project",       Upper, type text},
+		        {"msdyn_parenttask",    Upper, type text}}),
+		
+		    // ── 4. POSICIÓN DE CADA TAREA DENTRO DE SU PADRE ──────────
+		    Grouped = Table.Group(Norm, {"msdyn_project", "msdyn_parenttask"}, {
+		        {"AllTasks", each Table.AddIndexColumn(
+		            Table.Sort(_, {{"msdyn_displaysequence", Order.Ascending}}),
+		            "IndexInParent", 1, 1, Int64.Type), type table}}),
+		    Expanded = Table.Buffer(Table.Combine(Grouped[AllTasks])),
+		
+		    // ── 5. DICCIONARIOS EN MEMORIA (id → dato) ────────────────
+		    Ids       = Expanded[msdyn_projecttaskid],
+		    ParentMap = Record.FromList(Expanded[msdyn_parenttask], Ids),
+		    IndexMap  = Record.FromList(List.Transform(Expanded[IndexInParent], Text.From), Ids),
+		    NameMap   = Record.FromList(
+		                    List.Transform(Expanded[msdyn_subject], each if _ = null then "" else _), Ids),
+		
+		    // ── 6. FUNCIONES AUXILIARES ───────────────────────────────
+		    // Ruta desde la raíz hasta la tarea: {abuelo, padre, tarea}
+		    GetPath = (id as text) as list =>
+		        let parent = Record.FieldOrDefault(ParentMap, id, null)
+		        in  if parent = null or not Record.HasFields(IndexMap, parent)
+		            then {id}
+		            else @GetPath(parent) & {id},
+		    // Convierte una ruta en "1.2.3"
+		    NumOf  = (path as list) as text =>
+		        Text.Combine(List.Transform(path, each Record.Field(IndexMap, _)), "."),
+		    // Convierte una ruta en "0001.0002.0003"
+		    SortOf = (path as list) as text =>
+		        Text.Combine(List.Transform(path, each Text.PadStart(Record.Field(IndexMap, _), 4, "0")), "."),
+		
+		    // ── 7. RUTA, WBS, ORDEN Y PROFUNDIDAD ─────────────────────
+		    AddPath  = Table.AddColumn(Expanded, "Path",        each GetPath([msdyn_projecttaskid]), type list),
+		    AddWBS   = Table.AddColumn(AddPath,  "WBS",         each NumOf([Path]),  type text),
+		    AddSort  = Table.AddColumn(AddWBS,   "WBS_Sort",    each SortOf([Path]), type text),
+		    AddDepth = Table.AddColumn(AddSort,  "Profundidad", each List.Count([Path]), Int64.Type),
+		
+		    // ── 8. COLUMNAS POR NIVEL (etiqueta + orden) ──────────────
+		    MaxNiveles = 4,
+		    AddNiveles = List.Accumulate({1..MaxNiveles}, AddDepth, (t, n) =>
+		        let
+		            col = "Nivel " & Text.From(n),
+		            t1  = Table.AddColumn(t, col, each
+		                    if List.Count([Path]) >= n
+		                    then NumOf(List.FirstN([Path], n)) & "  " & Record.Field(NameMap, [Path]{n - 1})
+		                    else null, type text),
+		            t2  = Table.AddColumn(t1, col & "_Sort", each
+		                    if List.Count([Path]) >= n
+		                    then SortOf(List.FirstN([Path], n))
+		                    else null, type text)
+		        in  t2),
+		
+		    // ── 9. TAREAS EJECUTABLES (no son padre de ninguna tarea) ──
+		    Padres  = List.Buffer(List.Distinct(List.RemoveNulls(Expanded[msdyn_parenttask]))),
+		    AddExec = Table.AddColumn(AddNiveles, "ExecutableTask",
+		                  each not List.Contains(Padres, [msdyn_projecttaskid]), type logical),
+		
+		    // ── 10. RESULTADO ─────────────────────────────────────────
+		    Result = Table.SelectColumns(AddExec,
+		        {"msdyn_projecttaskid", "WBS", "WBS_Sort", "Profundidad", "ExecutableTask"}
+		        & List.Combine(List.Transform({1..4},
+		            each {"Nivel " & Text.From(_), "Nivel " & Text.From(_) & "_Sort"})))
+		in
+		    Result
+	lineageTag: e5805456-3e27-474a-9104-f12ca067f7e3
+	queryGroup: Aux
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

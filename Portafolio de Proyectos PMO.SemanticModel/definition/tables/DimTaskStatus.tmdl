@@ -1,0 +1,41 @@
+table DimTaskStatus
+	lineageTag: 81c756be-27f2-46e6-8386-15e28c2971a8
+
+	column ID_TaskStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d8c7a50-b81b-4146-bff4-abcfa9b2c599
+		summarizeBy: none
+		sourceColumn: ID_TaskStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task status'
+		dataType: string
+		lineageTag: fa9af005-f73c-443a-a6f0-8d87cc481699
+		summarizeBy: none
+		sourceColumn: Task status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTaskStatus = m
+		mode: import
+		queryGroup: Dims
+		source =
+				let
+				    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+				    dbo_msdyn_projecttask = Origen{[Schema="dbo",Item="msdyn_projecttask"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dbo_msdyn_projecttask,{"msdyn_progress"}),
+				    #"CUSTOM COL task status" = Table.AddColumn(#"Otras columnas quitadas", "Task status", each if [msdyn_progress] = 1 then "Completado" else if [msdyn_progress] = 0 then "No iniciado" else if [msdyn_progress] > 0 then "En progreso" else null),
+				    #"Duplicados quitados" = Table.Distinct(#"CUSTOM COL task status", {"Task status"}),
+				    #"Otras columnas quitadas1" = Table.SelectColumns(#"Duplicados quitados",{"Task status"}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Otras columnas quitadas1", "Índice", 1, 1, Int64.Type),
+				    #"Columnas reordenadas" = Table.ReorderColumns(#"Índice agregado",{"Índice", "Task status"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas reordenadas",{{"Índice", "ID_TaskStatus"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

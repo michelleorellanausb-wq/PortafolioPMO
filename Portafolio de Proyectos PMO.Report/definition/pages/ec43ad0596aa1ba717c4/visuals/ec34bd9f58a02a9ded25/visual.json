@@ -1,0 +1,345 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ec34bd9f58a02a9ded25",
+  "position": {
+    "x": 26,
+    "y": 98,
+    "z": 0,
+    "height": 597,
+    "width": 1133,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimUsers"
+                    }
+                  },
+                  "Property": "Mailbox"
+                }
+              },
+              "queryRef": "DimUsers.Mailbox",
+              "nativeQueryRef": "Especialista",
+              "active": true,
+              "displayName": "Especialista"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "Roadmap.msdyn_name"
+                }
+              },
+              "queryRef": "DimProject.Roadmap.msdyn_name",
+              "nativeQueryRef": "Roadmap.msdyn_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTasks"
+                    }
+                  },
+                  "Property": "Project Task Name"
+                }
+              },
+              "queryRef": "DimTasks.Project Task Name",
+              "nativeQueryRef": "Project Task Name",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactAssignees"
+                        }
+                      },
+                      "Property": "Total Effort (Hours)"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FactAssignees.Total Effort (Hours))",
+              "nativeQueryRef": "Esfuerzo",
+              "displayName": "Esfuerzo"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactAssignees"
+                        }
+                      },
+                      "Property": "Effort Completed (Hours)"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FactAssignees.Effort Completed (Hours))",
+              "nativeQueryRef": "Completado",
+              "displayName": "Completado"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactAssignees"
+                        }
+                      },
+                      "Property": "Effort Remaining (Hours)"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FactAssignees.Effort Remaining (Hours))",
+              "nativeQueryRef": "Restante",
+              "displayName": "Restante"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactAssignees"
+                        }
+                      },
+                      "Property": "Start"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FactAssignees.Start)",
+              "nativeQueryRef": "Inicio",
+              "displayName": "Inicio"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactAssignees"
+                        }
+                      },
+                      "Property": "Finish"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FactAssignees.Finish)",
+              "nativeQueryRef": "Fin",
+              "displayName": "Fin"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimUsers"
+                  }
+                },
+                "Property": "Mailbox"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "DimUsers.Mailbox"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimUsers"
+                    }
+                  },
+                  "Property": "Mailbox"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "DimProject.Roadmap.msdyn_name"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "Roadmap.msdyn_name"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "DimTasks.Project Task Name"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Abraham Moros'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Angelo Guerrero'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#19255A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "681.2758314994393D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimUsers.Mailbox"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "93.25212277958993D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(FactAssignees.Effort Completed (Hours))"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.87818132619124D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(FactAssignees.Effort Remaining (Hours))"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

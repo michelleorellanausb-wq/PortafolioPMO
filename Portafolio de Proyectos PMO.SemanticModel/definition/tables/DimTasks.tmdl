@@ -1,0 +1,167 @@
+table DimTasks
+	lineageTag: 9bb82144-d0bc-41e8-bae7-b2bcf107d085
+
+	column 'Project Task Name'
+		dataType: string
+		lineageTag: fd6555fc-7dcb-4fd9-9da6-0025d74053c5
+		summarizeBy: none
+		sourceColumn: msdyn_subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project task ID'
+		dataType: string
+		lineageTag: 25994e0a-bd85-4695-9095-3d7383c0b109
+		summarizeBy: none
+		sourceColumn: msdyn_projecttaskid
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_parenttask
+		dataType: string
+		lineageTag: 3472efbc-7540-4f8e-81ea-8052fee78056
+		summarizeBy: none
+		sourceColumn: msdyn_parenttask
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Task'
+		dataType: string
+		lineageTag: bdba9a4b-9215-46fe-89d0-0517588f0522
+		summarizeBy: none
+		sourceColumn: msdyn_parenttaskname
+
+		annotation SummarizationSetBy = Automatic
+
+	column WBS
+		dataType: string
+		lineageTag: 694c6132-4634-46d2-be5b-534484c50b07
+		summarizeBy: none
+		sourceColumn: WBS
+		sortByColumn: WBS_Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column WBS_Sort
+		dataType: string
+		lineageTag: 49666827-cf2b-4b0c-9f9d-bc3e7b69bcca
+		summarizeBy: none
+		sourceColumn: WBS_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profundidad
+		dataType: int64
+		formatString: 0
+		lineageTag: ed42989f-c1b0-4a7b-8839-406096aa5f98
+		summarizeBy: sum
+		sourceColumn: Profundidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExecutableTask
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40626cd2-2a4e-4e38-8b2e-d86e051cab74
+		summarizeBy: none
+		sourceColumn: ExecutableTask
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 1'
+		dataType: string
+		lineageTag: 586850b5-138b-4c6e-9adc-6e9d9edbe734
+		summarizeBy: none
+		sourceColumn: Nivel 1
+		sortByColumn: 'Nivel 1_Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 1_Sort'
+		dataType: string
+		lineageTag: a607800a-4cce-40ba-97ec-377693765ce1
+		summarizeBy: none
+		sourceColumn: Nivel 1_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 2'
+		dataType: string
+		lineageTag: 1c1349b4-a00c-4d95-a16b-672ff5adba14
+		summarizeBy: none
+		sourceColumn: Nivel 2
+		sortByColumn: 'Nivel 2_Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 2_Sort'
+		dataType: string
+		lineageTag: a8801f5b-1f9d-422c-b7ed-8d8323ee0571
+		summarizeBy: none
+		sourceColumn: Nivel 2_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 3'
+		dataType: string
+		lineageTag: f682cc7f-f3a6-498b-8362-3fd80da2ff64
+		summarizeBy: none
+		sourceColumn: Nivel 3
+		sortByColumn: 'Nivel 3_Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 3_Sort'
+		dataType: string
+		lineageTag: c3f058f8-ffbe-4228-9527-dd6533dbd491
+		summarizeBy: none
+		sourceColumn: Nivel 3_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 4'
+		dataType: string
+		lineageTag: 801ec6eb-96e3-4dd8-a4a0-bf4c2ec8fc27
+		summarizeBy: none
+		sourceColumn: Nivel 4
+		sortByColumn: 'Nivel 4_Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel 4_Sort'
+		dataType: string
+		lineageTag: 5fcedfea-17d9-444b-892f-a7258d203a0a
+		summarizeBy: none
+		sourceColumn: Nivel 4_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTasks = m
+		mode: import
+		queryGroup: Dims
+		source =
+				let
+				    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+				    dbo_msdyn_projecttask = Origen{[Schema="dbo",Item="msdyn_projecttask"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dbo_msdyn_projecttask,{"msdyn_projecttaskid", "msdyn_subject", "msdyn_parenttask", "msdyn_parenttaskname"}),
+				    #"Filas ordenadas" = Table.Sort(#"Otras columnas quitadas",{{"msdyn_projecttaskid", Order.Ascending}}),
+				    #"Columnas reordenadas" = Table.ReorderColumns(#"Filas ordenadas",{ "msdyn_projecttaskid", "msdyn_parenttask", "msdyn_subject", "msdyn_parenttaskname"}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Columnas reordenadas", {"msdyn_projecttaskid"}, TasksWBS, {"msdyn_projecttaskid"}, "TasksWBS", JoinKind.LeftOuter),
+				    #"Se expandió TasksWBS" = Table.ExpandTableColumn(#"Consultas combinadas", "TasksWBS", {"WBS", "WBS_Sort", "Profundidad", "ExecutableTask", "Nivel 1", "Nivel 1_Sort", "Nivel 2", "Nivel 2_Sort", "Nivel 3", "Nivel 3_Sort", "Nivel 4", "Nivel 4_Sort"}, {"WBS", "WBS_Sort", "Profundidad", "ExecutableTask", "Nivel 1", "Nivel 1_Sort", "Nivel 2", "Nivel 2_Sort", "Nivel 3", "Nivel 3_Sort", "Nivel 4", "Nivel 4_Sort"})
+				in
+				    #"Se expandió TasksWBS"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Exception
+

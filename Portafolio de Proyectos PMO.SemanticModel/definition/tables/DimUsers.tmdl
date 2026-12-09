@@ -1,0 +1,54 @@
+table DimUsers
+	lineageTag: 6d850f3c-a479-4ec9-b601-7ecf35ac9ffd
+
+	column Mailbox
+		dataType: string
+		lineageTag: 7dd93af8-9a7d-464c-98ab-0597aea4b9ec
+		summarizeBy: none
+		sourceColumn: defaultmailboxname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Designacion
+		dataType: string
+		lineageTag: 1d7125e9-b7df-461a-8657-e068f93359ea
+		summarizeBy: none
+		sourceColumn: Designacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Email'
+		dataType: string
+		lineageTag: bc228a51-895c-4d4a-b08e-dd87718df8e4
+		summarizeBy: none
+		sourceColumn: internalemailaddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column User
+		dataType: string
+		lineageTag: 0fffad00-59bd-4c66-988f-6f887767ba75
+		summarizeBy: none
+		sourceColumn: systemuserid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimUsers = m
+		mode: import
+		queryGroup: Dims
+		source =
+				let
+				    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+				    dbo_systemuser = Origen{[Schema="dbo",Item="systemuser"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dbo_systemuser,{"systemuserid", "internalemailaddress", "defaultmailboxname"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each ([internalemailaddress] = "aguerrero@consein.com" or [internalemailaddress] = "amoros@consein.com" or [internalemailaddress] = "asisiruca@consein.com" or [internalemailaddress] = "cgarcia@consein.com" or [internalemailaddress] = "cgonzalez@consein.com" or [internalemailaddress] = "cortiz@consein.com" or [internalemailaddress] = "csotelo@consein.com" or [internalemailaddress] = "dtorrealba@consein.com" or [internalemailaddress] = "Eblanco@consein.com" or [internalemailaddress] = "EEskenazi@consein.com" or [internalemailaddress] = "gcianfaglione@consein.com" or [internalemailaddress] = "gremon@consein.com" or [internalemailaddress] = "hhernandez@consein.com" or [internalemailaddress] = "itrujillo@consein.com" or [internalemailaddress] = "jmedina@consein.com" or [internalemailaddress] = "jzerpa@consein.com" or [internalemailaddress] = "krivas@consein.com" or [internalemailaddress] = "lrandisi@consein.com" or [internalemailaddress] = "mdurante@consein.com" or [internalemailaddress] = "moctavio@consein.com" or [internalemailaddress] = "morellana@consein.com" or [internalemailaddress] = "nimbriaco@consein.com" or [internalemailaddress] = "pjardim@consein.com" or [internalemailaddress] = "pmora@consein.com" or [internalemailaddress] = "rjimenez@consein.com" or [internalemailaddress] = "rthompson@consein.com" or [internalemailaddress] = "Wbastardo@consein.com" or [internalemailaddress] = "wmendoza@consein.com" or [internalemailaddress] = "xbracho@consein.com" or [internalemailaddress] = "ycarrero@consein.com" or [internalemailaddress] = "ymartinez@consein.com")),
+				    #"Filas ordenadas" = Table.Sort(#"Filas filtradas",{{"defaultmailboxname", Order.Ascending}}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Filas ordenadas", {"systemuserid"}, Designaciones, {"ID_Resources"}, "Designaciones", JoinKind.LeftOuter),
+				    #"Se expandió Designaciones" = Table.ExpandTableColumn(#"Consultas combinadas", "Designaciones", {"Designacion"}, {"Designacion"})
+				in
+				    #"Se expandió Designaciones"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,833 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "277914363b53a17d9e16",
+  "position": {
+    "x": 15.175097276264593,
+    "y": 466.53696498054478,
+    "z": 7000,
+    "height": 238.91050583657588,
+    "width": 1253.6964980544749,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTasks"
+                    }
+                  },
+                  "Property": "Nivel 1"
+                }
+              },
+              "queryRef": "DimTasks.Nivel 1",
+              "nativeQueryRef": "Actividad",
+              "active": true,
+              "displayName": "Actividad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTasks"
+                    }
+                  },
+                  "Property": "Nivel 2"
+                }
+              },
+              "queryRef": "DimTasks.Nivel 2",
+              "nativeQueryRef": "Nivel 2",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTasks"
+                    }
+                  },
+                  "Property": "Nivel 3"
+                }
+              },
+              "queryRef": "DimTasks.Nivel 3",
+              "nativeQueryRef": "Nivel 3",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% Completed Effort"
+                }
+              },
+              "queryRef": "_Measures.% Completed Effort",
+              "nativeQueryRef": "% Completado",
+              "displayName": "% Completado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Effort Hours"
+                }
+              },
+              "queryRef": "_Measures.Effort Hours",
+              "nativeQueryRef": "Esfuerzo",
+              "displayName": "Esfuerzo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "BASELINE Effort Hours"
+                }
+              },
+              "queryRef": "_Measures.BASELINE Effort Hours",
+              "nativeQueryRef": "Baseline",
+              "displayName": "Baseline"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Effort Hours Completed"
+                }
+              },
+              "queryRef": "_Measures.Effort Hours Completed",
+              "nativeQueryRef": "Completado",
+              "displayName": "Completado"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactTasks"
+                        }
+                      },
+                      "Property": "Start Date"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FactTasks.Start Date)",
+              "nativeQueryRef": "Start Date",
+              "displayName": "Inicio"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactTasks"
+                        }
+                      },
+                      "Property": "Due Date"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FactTasks.Due Date)",
+              "nativeQueryRef": "Fin",
+              "displayName": "Fin"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactTasks"
+                        }
+                      },
+                      "Property": "Project baseline task.msdyn_taskstartdate"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FactTasks.Project baseline task.msdyn_taskstartdate)",
+              "nativeQueryRef": "Inicio (Baseline)",
+              "displayName": "Inicio (Baseline)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactTasks"
+                        }
+                      },
+                      "Property": "Project baseline task.msdyn_taskfinishdate"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FactTasks.Project baseline task.msdyn_taskfinishdate)",
+              "nativeQueryRef": "Fin (Baseline)",
+              "displayName": "Fin (Baseline)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Assignees per task"
+                }
+              },
+              "queryRef": "_Measures.Assignees_task",
+              "nativeQueryRef": "Especialista",
+              "displayName": "Especialista"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimTasks"
+                  }
+                },
+                "Property": "Nivel 1"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "DimTasks.Nivel 1"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTasks"
+                    }
+                  },
+                  "Property": "Nivel 1"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "DimTasks.Nivel 2"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTasks"
+                    }
+                  },
+                  "Property": "Nivel 2"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "DimTasks.Nivel 3"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'1  Fase I- Visión y Alcance'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'1  Sprint 1'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'1  Remediación de Directorio Activo 10x100 Banco'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.53918527128651D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.% Completed Effort"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "103.26731815630129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(FactTasks.Project baseline task.msdyn_taskstartdate)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.15656831770745D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(FactTasks.Project baseline task.msdyn_taskfinishdate)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68.8090364088588D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(FactTasks.Due Date)"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#19255A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "FactTasks"
+                                        }
+                                      },
+                                      "Property": "Overdue?"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Yes'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#ad392d'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "FactTasks"
+                                        }
+                                      },
+                                      "Property": "Overdue?"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Yes'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFFFFF'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Min(FactTasks.Due Date)"
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3fced794fb17df1ec46d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTasks"
+              }
+            },
+            "Property": "Nivel 1"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "92c90e715ea15004e89b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% Completed Effort"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "58746ccec1262c477950",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Effort Hours"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "091ed8c38890de54118b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "BASELINE Effort Hours"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d7de0bc65be099db4640",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Effort Hours Completed"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9afdf34e982a4316b937",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactTasks"
+                  }
+                },
+                "Property": "Due Date"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0c84afad61a8a15278be",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactTasks"
+                  }
+                },
+                "Property": "Project baseline task.msdyn_taskstartdate"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1f0bef5addb91709db7e",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactTasks"
+                  }
+                },
+                "Property": "Project baseline task.msdyn_taskfinishdate"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7e084d58c203f5e78c7a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Assignees per task"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1706ac30a5f6cfea5407",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactTasks"
+                  }
+                },
+                "Property": "Start Date"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9737e2bf7a5e3cb741b4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTasks"
+              }
+            },
+            "Property": "Nivel 2"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0909689b85f75c4327e0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTasks"
+              }
+            },
+            "Property": "Nivel 3"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f80f77f77c87e7122fb7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTasks"
+              }
+            },
+            "Property": "ExecutableTask"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimTasks",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "ExecutableTask"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

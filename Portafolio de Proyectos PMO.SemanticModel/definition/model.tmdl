@@ -1,0 +1,54 @@
+model Model
+	culture: es-VE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-VE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Tablas de hechos
+queryGroup Facts
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// Tablas de dimensiones
+queryGroup Dims
+
+	annotation PBI_QueryGroupOrder = 1
+
+/// Consultas auxiliares necesarias para las tablas de hechos y dimensiones
+queryGroup Aux
+
+	annotation PBI_QueryGroupOrder = 2
+
+/// Tablas relacionadas a planner que no se están utilizando en este momento
+queryGroup 'Not used'
+
+	annotation PBI_QueryGroupOrder = 3
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimProject","DimTasks","DimTaskStatus","DimTaskPriority","DimUsers","FactTasks","FactAssignees","_Measures","TasksWBS","Designaciones","Roadmap","Project baseline task","FactProjectTeam (NOT USED)","Project baseline (NOT USED)","Labels (NOT USED)","Task to label (NOT USED)","Roadmap items (NOT USED)"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimProject
+ref table DateTableTemplate_7a00b343-ee80-4d86-bc87-22d6d129b6b4
+ref table LocalDateTable_33a5cfe9-3082-4f2e-ad37-063f3c1092ce
+ref table LocalDateTable_75c77644-496f-400b-b2b4-7b3e71020f53
+ref table FactTasks
+ref table LocalDateTable_3f01b76a-cf1d-4b8c-90c1-ea14448dd5b8
+ref table FactAssignees
+ref table _Measures
+ref table DimTaskStatus
+ref table DimTaskPriority
+ref table LocalDateTable_071b165e-4d0b-4641-a06e-53ac5fe18a9f
+ref table LocalDateTable_0820fbe8-a376-48c7-be91-95cc69099de8
+ref table DimCalendar
+ref table LocalDateTable_e7cf1043-3564-43ad-bff4-f8e971a76d66
+ref table DimUsers
+ref table DimTasks
+ref table LocalDateTable_fd0ca1c8-914c-494a-a6d8-a5e8e870ea84
+
+ref cultureInfo es-VE
+

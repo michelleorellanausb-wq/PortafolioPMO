@@ -1,0 +1,202 @@
+table _Measures
+	lineageTag: dbd1d17b-acf6-41a8-924b-cb4c5eb117e3
+
+	measure 'Count Tasks' =
+			CALCULATE(
+			    COUNTROWS(FactTasks), DimTasks[ExecutableTask]=TRUE
+			    )
+		formatString: 0.0
+		lineageTag: 4d8a001c-2e34-4142-b38e-c19e5a5453b4
+
+		changedProperty = IsHidden
+
+	measure 'Count Completed Tasks' = CALCULATE([Count Tasks],DimTaskStatus[Task status]="Completado",DimTasks[ExecutableTask]=TRUE)
+		formatString: 0.0
+		lineageTag: 0b6a50a7-0e28-42d6-bde9-676c97d2d0cd
+
+		changedProperty = IsHidden
+
+	measure 'Effort Hours' =
+			
+			CALCULATE(
+			    SUM('FactTasks'[Effort]),'DimTasks'[ExecutableTask] = TRUE
+			)
+		lineageTag: fb9cc20b-fca6-4cfb-a3a6-5eceff73e8d2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Effort Hours Completed' =
+			
+			CALCULATE(
+			    SUM('FactTasks'[Effort Completed (Hours)]),'DimTasks'[ExecutableTask] = TRUE
+			)
+		formatString: 0.0
+		lineageTag: cef66bd1-6e18-4da6-87c0-58c5a73221a7
+
+		changedProperty = IsHidden
+
+	measure '% Completed Effort' = DIVIDE([Effort Hours Completed],[Effort Hours])
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: a7b11342-5602-4f99-9ca0-732d1ccc4d38
+
+		changedProperty = IsHidden
+
+	measure '% Completed tasks' = DIVIDE([Count Completed Tasks],[Count Tasks])
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 7639ec98-818e-4753-ba02-833a96c23b49
+
+		changedProperty = IsHidden
+
+	measure 'Count Overdue Tasks' = CALCULATE([Count Tasks], FactTasks[Overdue?]="Yes",DimTasks[ExecutableTask]=TRUE)
+		formatString: 0
+		lineageTag: 0c8d89f3-c0ae-40e6-a7f7-506317f273a0
+
+		changedProperty = IsHidden
+
+	measure '% Overdue Tasks' = DIVIDE([Count Overdue Tasks],[Count Tasks])
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 37740bf2-dff2-4bfb-a348-5e67887d7ef8
+
+		changedProperty = IsHidden
+
+	measure Projects = COUNTROWS(DimProject)
+		formatString: 0
+		lineageTag: c5e3e603-65e2-4537-bafd-619f06b68616
+
+		changedProperty = IsHidden
+
+	measure 'In Progress Projects' = ```
+			
+			CALCULATE ( 
+			    [Projects],
+			    KEEPFILTERS (DimProject[Roadmap_planstatus] = "En progreso"))
+			```
+		formatString: 0
+		lineageTag: 82081b77-75d7-4806-baed-d655e25f876f
+
+		changedProperty = IsHidden
+
+	measure 'Not Started Projects' = ```
+			CALCULATE ( 
+			    [Projects],
+			    KEEPFILTERS (DimProject[Roadmap_planstatus] = "No iniciado"))
+			```
+		formatString: 0
+		lineageTag: a38cba31-d788-43e5-9298-10a6850ba422
+
+		changedProperty = IsHidden
+
+	measure 'Finished Projects' = ```
+			CALCULATE ( 
+			    [Projects],
+			    KEEPFILTERS (DimProject[Roadmap_planstatus] = "Culminado"))
+			```
+		formatString: 0
+		lineageTag: c00ca289-aa85-4c85-b8af-54815a4f7606
+
+		changedProperty = IsHidden
+
+	measure 'Max Due Date' = MAX(FactTasks[Due Date])
+		formatString: General Date
+		lineageTag: 17fe2141-4dc2-48eb-8fb6-4a79ead3926f
+
+		changedProperty = IsHidden
+
+	measure 'Effort Hours Remaining' = [Effort Hours]-[Effort Hours Completed]
+		lineageTag: ba724b0a-7658-4944-961b-bfc369f06257
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On hold projects' = ```
+			CALCULATE ( 
+			    [Projects],
+			    KEEPFILTERS (DimProject[Roadmap_planstatus] = "On hold"))
+			```
+		formatString: 0
+		lineageTag: 8d376b28-fb47-46fa-b0b7-690d9f3e34e8
+
+		changedProperty = IsHidden
+
+	measure 'In risk projects' = ```
+			CALCULATE ( 
+			    [Projects],
+			    KEEPFILTERS (DimProject[Roadmap_planstatus] = "En riesgo"))
+			```
+		formatString: 0
+		lineageTag: 67840599-1f99-4a9f-b670-5378b9c01d79
+
+		changedProperty = IsHidden
+
+	measure 'Assignees per task' =
+			
+			IF(
+			    HASONEVALUE( DimProject[Project Name] ),
+			    CONCATENATEX(
+			        SUMMARIZE( FactAssignees, DimUsers[Mailbox] ),
+			        DimUsers[Mailbox],
+			        ", ",
+			        DimUsers[Mailbox], ASC
+			    )
+			)
+		lineageTag: e91d9821-02f6-47a5-90c3-25cb75f4f764
+
+		changedProperty = IsHidden
+
+	measure 'BASELINE Effort Hours' =
+			
+			CALCULATE(
+			    SUM('FactTasks'[Project baseline task.msdyn_taskeffort]),'DimTasks'[ExecutableTask] = TRUE)
+		lineageTag: 405b86bf-4eee-4b6f-8865-0310ebf88726
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tasks Remaining' = _Measures[Count Tasks]-_Measures[Count Completed Tasks]
+		formatString: 0
+		lineageTag: d086fa6f-ed66-4d96-9890-631bb1f0d2ac
+
+		changedProperty = IsHidden
+
+	measure 'TARJETA Effort Hours' =
+			
+			FORMAT( [Effort Hours], "#,##0" ) & " h"
+		lineageTag: 78a1f0d5-cabe-49b2-9233-c27258b60e38
+
+		changedProperty = IsHidden
+
+	measure 'TARJETA Effort Hours completed' =
+			
+			FORMAT( [Effort Hours Completed], "#,##0" ) & " h"
+		lineageTag: 1d9a547c-b640-4514-b53c-9caf19f38408
+
+		changedProperty = IsHidden
+
+	measure 'TARJETA Effort Hours Remaining' =
+			
+			FORMAT( [Effort Hours Remaining], "#,##0" ) & " h"
+		lineageTag: 1ea3874f-932f-4c1f-ac9a-54cb2cf65b2d
+
+		changedProperty = IsHidden
+
+	partition _Measures = m
+		mode: import
+		queryGroup: Aux
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

@@ -1,0 +1,159 @@
+table DimProject
+	lineageTag: 5b266f7a-8cee-4599-aec5-2ecd14924c8e
+
+	column Project
+		dataType: string
+		lineageTag: 790e0ea7-eab8-4dc4-bac8-03a2def7eb32
+		summarizeBy: none
+		sourceColumn: msdyn_projectid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finish Date'
+		dataType: dateTime
+		formatString: d/m/yy
+		lineageTag: 6e5f158e-96e5-4576-9663-3e2ab3e453aa
+		summarizeBy: none
+		sourceColumn: msdyn_finish
+
+		variation Variación
+			isDefault
+			relationship: 2f5735c2-71c5-45dd-a780-a61cf689a382
+			defaultHierarchy: LocalDateTable_33a5cfe9-3082-4f2e-ad37-063f3c1092ce.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: d/m/yy
+		lineageTag: 041d6552-229f-4e66-8eda-9c81147a3fb3
+		summarizeBy: none
+		sourceColumn: msdyn_scheduledstart
+
+		variation Variación
+			isDefault
+			relationship: c9114329-56f5-4275-a59d-04a83286c742
+			defaultHierarchy: LocalDateTable_75c77644-496f-400b-b2b4-7b3e71020f53.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ticket
+		dataType: string
+		lineageTag: 85d4d2aa-4383-466f-a832-1200dd694c72
+		summarizeBy: none
+		sourceColumn: Ticket
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: d9089ffc-7dab-4128-be5c-0023f7eb2a0e
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Roadmap.msdyn_name'
+		dataType: string
+		lineageTag: 09f9050f-c659-4d34-a42f-e239f0078522
+		summarizeBy: none
+		sourceColumn: Roadmap.msdyn_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Roadmap.msdyn_type'
+		dataType: int64
+		formatString: 0
+		lineageTag: b02b6729-682a-431d-aaf6-4a7b65f49f8e
+		summarizeBy: sum
+		sourceColumn: Roadmap.msdyn_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 768d8dd4-c90c-407d-9be3-a6cf45c825a1
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: f12cf4af-605b-4b51-82f4-1eb28f073f15
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project manager'
+		dataType: string
+		lineageTag: 2bd80425-a2ce-49e3-930d-4dea2701cbc8
+		summarizeBy: none
+		sourceColumn: msdyn_projectmanagername
+
+		annotation SummarizationSetBy = Automatic
+
+	column Roadmap_name
+		dataType: string
+		lineageTag: 522519ef-edab-49ef-96ff-91a31c30529e
+		summarizeBy: none
+		sourceColumn: Roadmap_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Roadmap_planstatus
+		dataType: string
+		lineageTag: c9190858-56e2-4163-b218-f376964c0c86
+		summarizeBy: none
+		sourceColumn: Roadmap_planstatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectURL
+		dataType: string
+		lineageTag: e0edda3a-fe6a-419c-967e-fe0fee2bdf37
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: ProjectURL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProject = m
+		mode: import
+		queryGroup: Dims
+		source =
+				let
+				    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+				    dbo_msdyn_project = Origen{[Schema="dbo",Item="msdyn_project"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dbo_msdyn_project,{"msdyn_projectid","ownerid", "msdyn_subject", "msdyn_finish", "msdyn_scheduledstart", "msdyn_projectmanagername"}),
+				    #"CUSTOM COL DESIGNACION" = Table.AddColumn(#"Otras columnas quitadas", "owneridname", each if [ownerid] = "049304F7-F460-F111-A826-000D3A5BBB09" then "Infraestructura y Seguridad" else if [ownerid] = "A72D465B-EA55-F111-BEC7-000D3A5BBB09" then "Plataformas Colaborativas" else if [ownerid] = "4DCA3EC6-4A79-F111-AB0E-6045BD001D7E" then "Automatización y IA" else if [ownerid] = "AAB9F21D-E1CE-F011-BBD3-000D3A5ABD13" then "Data y Servicios Empresariales" else if [ownerid] = "97F24686-C052-F111-BEC7-000D3A5BBB09" then "Operaciones y PMO" else null),
+				    #"CUSTOM COL PROJECT URL" = Table.AddColumn(#"CUSTOM COL DESIGNACION", "ProjectURL", each "https://planner.cloud.microsoft/webui/v1/premiumplan/" & [msdyn_projectid] & "/org/12d576c5-63ea-48e9-8f7c-b75d127df804/view/grid?tid=48235e11-59f7-416c-9d73-f5d23b9e3ad2"),
+				    #"UPPER MAYUS" = Table.TransformColumns(#"CUSTOM COL PROJECT URL",{{"msdyn_subject", Text.Upper, type text}}),
+				    #"Dividir columna por delimitador" = Table.SplitColumn(#"UPPER MAYUS", "msdyn_subject", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"msdyn_subject.1", "msdyn_subject.2", "msdyn_subject.3"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Dividir columna por delimitador",{{"msdyn_subject.1", type text}, {"msdyn_subject.2", type text}, {"msdyn_subject.3", type text}}),
+				    #"COMBINED ROADMAP" = Table.NestedJoin(#"Tipo cambiado", {"msdyn_projectid"}, Roadmap, {"msdyn_roadmaprowlink.msdyn_externalprojectid"}, "Roadmap", JoinKind.FullOuter),
+				    #"Se expandió Roadmap" = Table.ExpandTableColumn(#"COMBINED ROADMAP", "Roadmap", {"msdyn_name", "msdyn_type", "msdyn_parentroadmapidname", "msdyn_portfolioplanstatus"}, {"Roadmap.msdyn_name", "Roadmap.msdyn_type", "Roadmap.msdyn_parentroadmapidname", "Roadmap.msdyn_portfolioplanstatus"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Se expandió Roadmap", each ([Roadmap.msdyn_type] = 3)),
+				    #"Filas ordenadas" = Table.Sort(#"Filas filtradas",{{"msdyn_projectid", Order.Ascending}}),
+				    #"Columnas reordenadas" = Table.ReorderColumns(#"Filas ordenadas",{ "msdyn_projectid", "owneridname", "msdyn_subject.1", "msdyn_subject.2", "msdyn_subject.3", "msdyn_finish", "msdyn_scheduledstart", "msdyn_projectmanagername", "Roadmap.msdyn_name", "Roadmap.msdyn_type", "Roadmap.msdyn_parentroadmapidname", "Roadmap.msdyn_portfolioplanstatus"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas reordenadas",{{"msdyn_subject.3", "Project Name"}, {"msdyn_subject.1", "Ticket"}, {"msdyn_subject.2", "Costumer"}}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas con nombre cambiado",{{"Costumer", "Customer"}, {"Roadmap.msdyn_parentroadmapidname", "Roadmap_name"}, {"Roadmap.msdyn_portfolioplanstatus", "Roadmap_status"}}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas con nombre cambiado1",{{"msdyn_scheduledstart", type date}, {"msdyn_finish", type date}}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Tipo cambiado1", "Roadmap_planstatus", each if [Roadmap_status] = 0 then "No iniciado" else if [Roadmap_status] = 1 then "En progreso" else if [Roadmap_status] = 2 then "En riesgo" else if [Roadmap_status] = 3 then "On Hold" else if [Roadmap_status] = 4 then "Culminado" else "Sin estado"),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Columna condicional agregada",{"Roadmap_status", "ownerid"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

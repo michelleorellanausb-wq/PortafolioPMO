@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Portafolio de Proyectos PMO"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c9e5f0c7-4678-4de7-b93e-ae6b4df1c77f"
+  }
+}

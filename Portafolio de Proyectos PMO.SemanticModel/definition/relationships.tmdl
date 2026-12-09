@@ -1,0 +1,71 @@
+relationship 2f5735c2-71c5-45dd-a780-a61cf689a382
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProject.'Finish Date'
+	toColumn: LocalDateTable_33a5cfe9-3082-4f2e-ad37-063f3c1092ce.Date
+
+relationship c9114329-56f5-4275-a59d-04a83286c742
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProject.'Start Date'
+	toColumn: LocalDateTable_75c77644-496f-400b-b2b4-7b3e71020f53.Date
+
+relationship 21b7b5a0-2dd4-42af-a865-e7ae3d21ce2a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactTasks.'Due Date'
+	toColumn: LocalDateTable_3f01b76a-cf1d-4b8c-90c1-ea14448dd5b8.Date
+
+relationship e520a9a9-5650-f5a9-8315-c2d64dedc083
+	fromColumn: FactTasks.Priority
+	toColumn: DimTaskPriority.Priority
+
+relationship 63f21b49-832f-4c1d-9107-09ce999735d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactTasks.'Project baseline task.msdyn_taskfinishdate'
+	toColumn: LocalDateTable_071b165e-4d0b-4641-a06e-53ac5fe18a9f.Date
+
+relationship 1d849adf-0f9d-4628-b56f-0b0766d90c02
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactTasks.'Project baseline task.msdyn_taskstartdate'
+	toColumn: LocalDateTable_0820fbe8-a376-48c7-be91-95cc69099de8.Date
+
+relationship 5ba8a837-ea32-426f-b5ec-42d357bcd901
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCalendar.Fecha
+	toColumn: LocalDateTable_e7cf1043-3564-43ad-bff4-f8e971a76d66.Date
+
+relationship c53ef5de-6fec-4307-30ff-908f14c325e5
+	fromColumn: FactTasks.'Start Date'
+	toColumn: DimCalendar.Fecha
+
+relationship e09fe273-5a73-a863-fea0-722afd5850aa
+	fromColumn: FactTasks.ID_TaskStatus
+	toColumn: DimTaskStatus.ID_TaskStatus
+
+relationship 0fbbba8d-301b-4318-818f-c42011da058d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactAssignees.Finish
+	toColumn: LocalDateTable_fd0ca1c8-914c-494a-a6d8-a5e8e870ea84.Date
+
+relationship 6fc4f43a-2f22-4694-e036-ec1e2c4496a6
+	fromColumn: FactAssignees.Start
+	toColumn: DimCalendar.Fecha
+
+relationship 4770f43b-6f01-1937-3edc-73ece4a51e91
+	fromColumn: FactTasks.'Project task ID'
+	toColumn: DimTasks.'Project task ID'
+
+relationship 290b2662-8b86-8921-cfee-975d326fd718
+	fromColumn: FactTasks.msdyn_project
+	toColumn: DimProject.Project
+
+relationship 83d811df-e655-c75e-2b64-c68e1eb0ab65
+	fromColumn: FactAssignees.msdyn_projectid
+	toColumn: DimProject.Project
+
+relationship bb433c97-d16c-e6d4-a267-39e4137ec2e1
+	fromColumn: FactAssignees.'bookableresource.userid'
+	toColumn: DimUsers.User
+
+relationship 82415eed-afac-3ffb-90a5-843a6f9a1bea
+	fromColumn: FactAssignees.msdyn_taskid
+	toColumn: DimTasks.'Project task ID'
+

@@ -1,0 +1,224 @@
+table FactTasks
+	lineageTag: 670c1866-a6d3-468a-bcb7-6abf4e75b8ac
+
+	column Duration
+		dataType: double
+		lineageTag: 9ade235f-8c13-46aa-bf6b-96031fe6834b
+		summarizeBy: sum
+		sourceColumn: msdyn_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Effort
+		dataType: double
+		lineageTag: ba8b6ab6-4349-4ec2-9543-c837da250416
+		summarizeBy: sum
+		sourceColumn: msdyn_effort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Completed (Hours)'
+		dataType: double
+		lineageTag: 4b6e0e9f-2720-47d8-b3c9-8e7a1bee96e3
+		summarizeBy: sum
+		sourceColumn: msdyn_effortcompleted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Remaining (Hours)'
+		dataType: double
+		lineageTag: 5db1c3a6-993d-463b-85f5-741ad863bbb5
+		summarizeBy: sum
+		sourceColumn: msdyn_effortremaining
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% Complete'
+		dataType: double
+		lineageTag: b4044762-710d-473f-a82d-7b6fd320b22b
+		summarizeBy: sum
+		sourceColumn: msdyn_progress
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: d/m/yy
+		lineageTag: e46b3fec-fbea-4498-9537-3679c74fc3e2
+		summarizeBy: none
+		sourceColumn: msdyn_scheduledend
+
+		variation Variación
+			isDefault
+			relationship: 21b7b5a0-2dd4-42af-a865-e7ae3d21ce2a
+			defaultHierarchy: LocalDateTable_3f01b76a-cf1d-4b8c-90c1-ea14448dd5b8.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: d/m/yy
+		lineageTag: e0e30785-a3a6-43a4-9ccf-0ea6523f79b7
+		summarizeBy: none
+		sourceColumn: msdyn_scheduledstart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Project Bucket'
+		dataType: string
+		lineageTag: 4ba7c40d-ca31-43b2-867a-188bb7c531e6
+		summarizeBy: none
+		sourceColumn: msdyn_projectbucketname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 388bbf05-148b-4299-9c23-7e83729f4a02
+		summarizeBy: none
+		sourceColumn: msdyn_priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project baseline task.msdyn_taskduration'
+		dataType: double
+		lineageTag: b0212340-8864-4f7d-a83f-61f4fa1a1467
+		summarizeBy: sum
+		sourceColumn: Project baseline task.msdyn_taskduration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Project baseline task.msdyn_taskeffort'
+		dataType: double
+		lineageTag: 0baa5294-0570-4f11-964b-b914e5a70b87
+		summarizeBy: sum
+		sourceColumn: Project baseline task.msdyn_taskeffort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Project baseline task.msdyn_taskfinishdate'
+		dataType: dateTime
+		formatString: d/m/yyyy
+		lineageTag: ee7528dc-23ef-45f1-af32-0bf939653a4a
+		summarizeBy: none
+		sourceColumn: Project baseline task.msdyn_taskfinishdate
+
+		variation Variación
+			isDefault
+			relationship: 63f21b49-832f-4c1d-9107-09ce999735d1
+			defaultHierarchy: LocalDateTable_071b165e-4d0b-4641-a06e-53ac5fe18a9f.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Project baseline task.msdyn_taskstartdate'
+		dataType: dateTime
+		formatString: d/m/yyyy
+		lineageTag: 0036abac-849d-48ae-b63c-9c6d3918bd9d
+		summarizeBy: none
+		sourceColumn: Project baseline task.msdyn_taskstartdate
+
+		variation Variación
+			isDefault
+			relationship: 1d849adf-0f9d-4628-b56f-0b0766d90c02
+			defaultHierarchy: LocalDateTable_0820fbe8-a376-48c7-be91-95cc69099de8.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_TaskStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: bff90d6d-a4a9-4c0a-9738-4d634df1a2ad
+		summarizeBy: none
+		sourceColumn: ID_TaskStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task URL'
+		dataType: string
+		lineageTag: 4c6d1f11-a1df-45b6-a3b7-d5fcb4db21c8
+		summarizeBy: none
+		sourceColumn: Task URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Overdue?
+		dataType: string
+		lineageTag: e788a231-c352-4821-9627-24d728b03ae5
+		summarizeBy: none
+		sourceColumn: Overdue?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project task ID'
+		dataType: string
+		lineageTag: 9a5e53e5-add4-4b0c-8da0-62bc5a4428bd
+		summarizeBy: none
+		sourceColumn: msdyn_projecttaskid
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_project
+		dataType: string
+		lineageTag: 8af420e1-ae86-44a9-b410-d87804791378
+		summarizeBy: none
+		sourceColumn: msdyn_project
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTasks = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+				    Origen = CommonDataService.Database("org873b56e2.crm.dynamics.com"),
+				    dbo_msdyn_projecttask = Origen{[Schema="dbo",Item="msdyn_projecttask"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dbo_msdyn_projecttask,{"msdyn_projecttaskid", "msdyn_subject", "msdyn_duration", "msdyn_effort", "msdyn_effortcompleted", "msdyn_effortremaining", "msdyn_finish", "msdyn_parenttask", "msdyn_parenttaskname", "msdyn_progress", "msdyn_project", "msdyn_scheduledend", "msdyn_scheduledstart", "msdyn_start", "msdyn_projectbucketname", "msdyn_priority"}),
+				    #"CUSTOM COL Task URL" = Table.AddColumn(#"Otras columnas quitadas", "Task URL", each "https://planner.cloud.microsoft/webui/v1/premiumplan/" & [msdyn_project] & "/org/12d576c5-63ea-48e9-8f7c-b75d127df804/task/" & [msdyn_projecttaskid] & "?tid=48235e11-59f7-416c-9d73-f5d23b9e3ad2"),
+				    #"CUSTOM COL Task Status" = Table.AddColumn(#"CUSTOM COL Task URL", "Task status", each if [msdyn_progress] = 1 then "Completado" else if [msdyn_progress] = 0 then "No iniciado" else if [msdyn_progress] > 0 then "En progreso" else null),
+				    #"COMBINED DIMTASKSTATUS" = Table.NestedJoin(#"CUSTOM COL Task Status", {"Task status"}, DimTaskStatus, {"Task status"}, "DimTaskStatus", JoinKind.LeftOuter),
+				    #"Se expandió DimTaskStatus" = Table.ExpandTableColumn(#"COMBINED DIMTASKSTATUS", "DimTaskStatus", {"ID_TaskStatus"}, {"ID_TaskStatus"}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Se expandió DimTaskStatus",{"msdyn_start","msdyn_finish",
+				"Task status"}),
+				    #"COMBINED BASE LINE" = Table.NestedJoin(#"Columnas quitadas", {"msdyn_projecttaskid"}, #"Project baseline task", {"msdyn_projecttaskid"}, "Project baseline task", JoinKind.LeftOuter),
+				    #"Se expandió Project baseline task" = Table.ExpandTableColumn(#"COMBINED BASE LINE", "Project baseline task", {"msdyn_taskduration", "msdyn_taskeffort", "msdyn_taskfinishdate", "msdyn_taskstartdate"}, {"Project baseline task.msdyn_taskduration", "Project baseline task.msdyn_taskeffort", "Project baseline task.msdyn_taskfinishdate", "Project baseline task.msdyn_taskstartdate"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Se expandió Project baseline task",{{"Project baseline task.msdyn_taskfinishdate", type date}, {"Project baseline task.msdyn_taskstartdate", type date}, {"msdyn_scheduledend", type date}, {"msdyn_scheduledstart", type date}}),
+				    #"CUSTOM COL Overdue?" = Table.AddColumn(#"Tipo cambiado", "Overdue?", each if ([msdyn_progress] < 1 and [msdyn_scheduledend] < DateTime.Date(DateTime.LocalNow())) then "Yes" else "No"),
+				    #"REMOVE Tasks Names" = Table.RemoveColumns(#"CUSTOM COL Overdue?",{"msdyn_subject", "msdyn_parenttask", "msdyn_parenttaskname"})
+				in
+				    #"REMOVE Tasks Names"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

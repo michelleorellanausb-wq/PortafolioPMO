@@ -1,0 +1,153 @@
+table DimCalendar
+	lineageTag: c3201b08-c06c-4b5d-ab1f-0ec6288ec7c5
+
+	column Fecha
+		formatString: d/m/yyyy
+		lineageTag: f4fa838d-a56d-4fd2-9ade-22dbe1e9af64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		variation Variación
+			isDefault
+			relationship: 5ba8a837-ea32-426f-b5ec-42d357bcd901
+			defaultHierarchy: LocalDateTable_e7cf1043-3564-43ad-bff4-f8e971a76d66.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d812dae-abc3-4a59-82b3-7a1f38b3ee44
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: c5cb3790-3707-4f80-afb0-c58a5bacec8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: MesNro
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNro
+		formatString: 0
+		lineageTag: faf15e74-d616-4a47-9168-18988f7b4b71
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MesNro]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NroDia
+		formatString: 0
+		lineageTag: e1f46779-6cfb-4113-8c79-7f415e3f5f61
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NroDia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: d77f074b-e70b-4df7-bbaf-718e2f2d6a22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NroTrimestre
+		lineageTag: 3df2c29c-7198-4b0c-8de1-1c617c62e1de
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NroTrimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MesCorto
+		lineageTag: b1d7e8ab-3b20-4a4d-a8a1-e6a726b5bce2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesCorto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		formatString: 0
+		lineageTag: 5c6a88fd-a88d-49de-85fc-969c471325cb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Actual'
+		formatString: 0
+		lineageTag: ed7a57b2-c111-4026-acd6-287c94053c2d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mes Actual]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre Actual'
+		lineageTag: c4da1f16-296b-44ca-9c7e-2fc3fc56375f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Trimestre Actual]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IdFecha
+		formatString: 0
+		lineageTag: a06640ce-0022-404c-8be3-3eeaeab5c5e6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [IdFecha]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCalendar = calculated
+		mode: import
+		source = ```
+				
+				VAR YearFechaMin = YEAR(MIN(FactTasks[Start Date]))
+				VAR YearFechaMax = YEAR(MAX(FactTasks[Due Date]))
+				VAR CalendarioInicial = 
+				FILTER(
+				    CALENDARAUTO(),
+				    YEAR([Date]) >= YearFechaMin &&
+				    YEAR([Date]) <= YearFechaMax
+				)
+				VAR Calendario =
+				    SELECTCOLUMNS (
+				        CalendarioInicial,
+				        "Fecha",[Date],
+				        "Año", YEAR ( [Date] ),
+				        "Mes", FORMAT ( [Date],"MMMM"),   
+				        "MesNro",INT ( FORMAT ( [Date],"M" ) ),
+				        "NroDia",INT ( FORMAT ( [Date],"d" ) ),
+				        "Trimestre", "Q" & ROUNDUP ( MONTH ( [Date] ) / 3,0 ),
+				        "NroTrimestre",ROUNDUP ( MONTH ( [Date] ) / 3,0 ),
+				        "MesCorto", FORMAT ( [Date],"MMM" ),
+				        "Dia",DAY([Date]),
+				        "Mes Actual",MONTH ( TODAY () ),
+				        "Trimestre Actual",ROUNDUP ( MONTH ( TODAY () ) / 3,0 ),
+				        "IdFecha", YEAR ( [Date] ) * 10000 + MONTH ( [Date] ) * 100 + DAY ([Date])
+				    )
+				RETURN Calendario
+				
+				```
+
+	annotation PBI_Id = fb729bd73980479da907da0bf460d732
+

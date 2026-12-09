@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU04",
+      "reportVersionAtImport": {
+        "visual": "2.8.0",
+        "report": "3.2.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Consein_Corporate7174872755403158.json",
+      "reportVersionAtImport": {
+        "visual": "2.10.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "df7cfc86cda688e75460",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimProject"
+              }
+            },
+            "Property": "Roadmap_name"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimProject",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Roadmap_name"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'PMO Proyectos Consein'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "Gantt1448688115699"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU04",
+          "path": "BaseThemes/CY26SU04.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "alarm_100dp_B7B7B7_FILL0_wght45176736546044822.png",
+          "path": "alarm_100dp_B7B7B7_FILL0_wght45176736546044822.png",
+          "type": "Image"
+        },
+        {
+          "name": "business_center_100dp_8B7DBE_F12333347102106429.png",
+          "path": "business_center_100dp_8B7DBE_F12333347102106429.png",
+          "type": "Image"
+        },
+        {
+          "name": "Consein_Corporate7174872755403158.json",
+          "path": "Consein_Corporate7174872755403158.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "done_all_100dp_5985E1_FILL0_wg5860591337120359.png",
+          "path": "done_all_100dp_5985E1_FILL0_wg5860591337120359.png",
+          "type": "Image"
+        },
+        {
+          "name": "emergency_home_100dp_ECB576_FI8863113387689449.png",
+          "path": "emergency_home_100dp_ECB576_FI8863113387689449.png",
+          "type": "Image"
+        },
+        {
+          "name": "FONDO-DEGRADADO01_(1)24213841002064063.png",
+          "path": "FONDO-DEGRADADO01_(1)24213841002064063.png",
+          "type": "Image"
+        },
+        {
+          "name": "FONDO-DEGRADADO01_(1)4965865842236542.png",
+          "path": "FONDO-DEGRADADO01_(1)4965865842236542.png",
+          "type": "Image"
+        },
+        {
+          "name": "FONDO-DEGRADADO01_(1)7935547853791542.png",
+          "path": "FONDO-DEGRADADO01_(1)7935547853791542.png",
+          "type": "Image"
+        },
+        {
+          "name": "Logo_consein065796265086013.png",
+          "path": "Logo_consein065796265086013.png",
+          "type": "Image"
+        },
+        {
+          "name": "pause_circle_100dp_D16D6A_FILL014349622413520335.png",
+          "path": "pause_circle_100dp_D16D6A_FILL014349622413520335.png",
+          "type": "Image"
+        },
+        {
+          "name": "play_circle_100dp_9DC384_FILL08301376805906563.png",
+          "path": "play_circle_100dp_9DC384_FILL08301376805906563.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}
